@@ -41,7 +41,7 @@
   "main": "./lib/printer",
   "types": "types/index.d.ts",
   "devDependencies": {
-    "node-gyp": "^13.1.0",
+    "node-gyp": "^13.2.0",
     "prebuild": "git+https://github.com/TimoKunze/prebuild.git",
     "node-abi": "^4.43.0",
     "patch-package": "^8.0.1"
