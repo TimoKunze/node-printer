@@ -14,11 +14,18 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
-        arch: [x64]
         node: [22.x, 23.x, 24.x, 25.x, 26.x]
         exclude:
           - os: windows-latest
             node: 23.x
+        # Adds the native architecture of each runner to the combinations above.
+        include:
+          - os: windows-latest
+            arch: x64
+          - os: ubuntu-latest
+            arch: x64
+          - os: macos-latest # Apple Silicon
+            arch: arm64
     timeout-minutes: 30
     steps:
       - if: ${{ matrix.os == 'ubuntu-latest' }}
@@ -43,4 +50,8 @@ jobs:
       - name: Prebuild
         run: |
           npm run apply-patches
-          npm run prebuild -- --strip --arch ${{ matrix.arch }} -u ${{ secrets.PREBUILD_TOKEN }}
+          npm run prebuild -- --strip --arch ${{ matrix.arch }}
+      - name: Test that the binary loads
+        run: node -e "console.log(require('./lib/printer').getSupportedPrintFormats())"
+      - name: Upload to GitHub release
+        run: npm run prebuild -- --upload-all ${{ secrets.PREBUILD_TOKEN }}

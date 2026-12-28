@@ -31,7 +31,7 @@
     "module_name": "node_printer",
     "module_path": "./lib/",
     "host": "https://github.com/TimoKunze/node-printer/releases/",
-    "remote_path": "v{version}"
+    "remote_path": "download/v{version}"
   },
   "licenses": [
     {
